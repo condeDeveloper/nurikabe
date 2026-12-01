@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nurikabe</title>
+<meta name="description" content="Nurikabe jogavel e todos os quebra-cabecas ate 5x5 varridos: 318.890 formas e 2.184.488 quebra-cabecas no 5x5, 44,51% de solucao unica, e no 5x5 nenhum numero sozinho tem solucao unica alem do tabuleiro inteiro.">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header>
+  <h1>Nurikabe</h1>
+  <p>Pinte casas de preto (o mar) até que cada ilha branca tenha exatamente um número, igual ao tamanho dela. O mar é um pedaço só, ligado pelos lados, e nunca forma um quadrado 2×2 todo preto.</p>
+</header>
+
+<main>
+
+<section>
+  <h2>Jogue</h2>
+  <div class="painel">
+    <div class="linha" style="margin-bottom:16px">
+      <select id="tamanho" aria-label="tamanho">
+        <option value="4x4">4 × 4</option>
+        <option value="4x5" selected>4 × 5</option>
+      </select>
+      <select id="dificuldade" aria-label="dificuldade">
+        <option value="facil">mais números</option>
+        <option value="dificil" selected>poucos números</option>
+      </select>
+      <button id="novo" type="button">Novo</button>
+      <button id="conferir" type="button">Conferir</button>
+      <button id="mostrar" type="button">Mostrar a solução</button>
+    </div>
+    <p class="fraco">Um clique pinta de mar, outro marca com um ponto (certeza de ilha), outro limpa. Os quebra-cabeças daqui são sorteados da lista inteira dos de solução única, que a página monta ao abrir.</p>
+    <div id="tabuleiro"></div>
+    <p id="estado"></p>
+  </div>
+</section>
+
+<section>
+  <h2>O que a varredura respondeu</h2>
+  <h3>Todos os quebra-cabeças até 5×5</h3>
+  <p>Toda solução de todo Nurikabe 5×5 é uma das <strong>318.890 formas</strong> (mar ligado, sem 2×2). Pondo um número em uma casa de cada ilha, saem <strong>2.184.488 quebra-cabeças</strong>, e <strong>972.276</strong> deles (44,51%) têm solução única.</p>
+  <h3>Quanto mais números, mais único</h3>
+  <p>No 5×5, com 1 número só 25 de 455 são únicos; com 4, 36,88%; com 6, 80,76%; com 8, 451 de 459. O único quebra-cabeça de 9 números (nove ilhas de 1, nas casas de linha e coluna pares) é único.</p>
+  <h3>Um número sozinho quase nunca basta</h3>
+  <p>Um número só igual ao tabuleiro inteiro tem solução única, trivialmente: não há mar. Fora isso, o 3×3 tem 5 (um 1 no centro, por exemplo), o 4×4 tem 4 (um 4 em qualquer casa do meio) e o 4×5 tem 4. O 5×5 não tem nenhum.</p>
+  <h3>O pior</h3>
+  <p>Um 18 no canto de baixo à esquerda do 5×5 aceita 689 soluções diferentes.</p>
+</section>
+
+<section>
+  <h2>Como rodar</h2>
+  <p>Precisa de Node 20 ou mais novo. Sem dependência nenhuma.</p>
+  <pre><code>npm test          # a suíte inteira
+npm run medir     # as tabelas rápidas
+node ferramentas/medidor.js cinco   # o 5x5 inteiro</code></pre>
+  <p>O código está em <a href="https://github.com/condeDeveloper/nurikabe">github.com/condeDeveloper/nurikabe</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <a href="https://condedeveloper.github.io/">condeDeveloper</a> · MIT
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
