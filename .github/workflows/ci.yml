@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  testes:
+    name: testes (${{ matrix.so }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.so }}
+    strategy:
+      fail-fast: false
+      matrix:
+        so: [ubuntu-latest, windows-latest, macos-latest]
+        node: ['20', '22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      # O `shell: bash` nao e enfeite: no PowerShell do runner o glob chega ao
+      # node como texto literal.
+      - name: "as regras, o juiz e os numeros do README"
+        shell: bash
+        run: node --test testes/nucleo.test.js testes/juiz.test.js testes/medidas.test.js
+
+  medidas:
+    name: tabelas do README
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: "formas e quebra-cabecas ate 4x5"
+        run: node ferramentas/medidor.js resumo
+      - name: "unicos por numero de numeros"
+        run: node ferramentas/medidor.js numeros
+      - name: "um numero so"
+        run: node ferramentas/medidor.js um
+      - name: "as mascaras contra o juiz"
+        run: node ferramentas/medidor.js juiz
+      - name: "o 5x5 inteiro, uma vez so"
+        run: node --test testes/pesados.test.js
