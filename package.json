@@ -1,0 +1,15 @@
+{
+  "name": "nurikabe",
+  "version": "1.0.0",
+  "description": "Nurikabe jogavel e todos os quebra-cabecas ate 5x5 varridos: 2.184.488 no 5x5, 44,51% de solucao unica, e no 5x5 nenhum numero sozinho tem solucao unica alem do tabuleiro inteiro",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test testes/*.test.js",
+    "medir": "node ferramentas/medidor.js"
+  }
+}
